@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Huỳnh Thanh Ý Pro</title>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Verdana,sans-serif;}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+    background:#000;
+}
+
+/* Canvas full screen cho particles */
+#stars{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    text-shadow:0 0 10px #fff,0 0 20px #7289da,0 0 30px #99aab5,0 0 40px #7289da;
+    animation: neonText 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neonText{
+    from{text-shadow:0 0 10px #fff,0 0 20px #7289da,0 0 30px #99aab5,0 0 40px #7289da;}
+    to{text-shadow:0 0 20px #fff,0 0 30px #99aab5,0 0 40px #7289da,0 0 60px #99aab5;}
+}
+
+p{
+    font-size:1.2rem;
+    color:#e0e0e0;
+    margin-bottom:30px;
+    text-shadow:0 0 5px #000;
+}
+
+.button{
+    background: linear-gradient(45deg,#7289da,#99aab5,#2c2f33);
+    color:#fff;
+    padding:14px 36px;
+    border:none;
+    border-radius:15px;
+    text-decoration:none;
+    font-size:1.1rem;
+    transition:all 0.3s ease;
+    box-shadow:0 0 15px #7289da,0 0 25px #99aab5;
+    margin:5px;
+    font-weight:bold;
+}
+
+.button:hover{
+    transform: scale(1.1);
+    box-shadow:0 0 25px #7289da,0 0 35px #99aab5,0 0 45px #2c2f33;
+}
+
+.custom-image{
+    width:200px;
+    height:200px;
+    margin-bottom:25px;
+    border-radius:50%;
+    box-shadow:0 0 15px #fff,0 0 25px #7289da,0 0 35px #99aab5;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0px);}
+}
+
+/* Social Buttons */
+.social{
+    display:flex;
+    justify-content:center;
+    margin-top:25px;
+    gap:20px;
+}
+
+.social-btn{
+    display:flex;
+    align-items:center;
+    padding:12px 25px;
+    border-radius:12px;
+    font-size:1.1rem;
+    font-weight:bold;
+    color:#fff;
+    text-decoration:none;
+    transition: all 0.3s ease;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+    opacity:0; /* bắt đầu ẩn */
+    transform: translateY(30px);
+}
+
+.social-btn i{
+    margin-right:10px;
+    font-size:1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.social-btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+}
+
+.social-btn:hover::before{
+    left:100%;
+}
+
+.social-btn:hover i{
+    transform: scale(1.3);
+}
+
+.social-btn:hover{
+    transform: scale(1.1);
+}
+
+.social-btn.facebook{
+    background: linear-gradient(135deg,#3b5998,#4c70ba);
+    box-shadow:0 0 10px #3b5998,0 0 20px #4c70ba;
+}
+
+.social-btn.facebook:hover{
+    box-shadow:0 0 20px #3b5998,0 0 30px #4c70ba;
+}
+
+.social-btn.youtube{
+    background: linear-gradient(135deg,#ff0000,#ff5555);
+    box-shadow:0 0 10px #ff0000,0 0 20px #ff5555;
+}
+
+.social-btn.youtube:hover{
+    box-shadow:0 0 20px #ff0000,0 0 30px #ff5555;
+}
+
+.social-btn.discord{
+    background: linear-gradient(135deg,#7289da,#99aab5);
+    box-shadow:0 0 10px #7289da,0 0 20px #99aab5;
+}
+
+.social-btn.discord:hover{
+    box-shadow:0 0 20px #7289da,0 0 30px #99aab5;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<img src="https://i.pinimg.com/564x/61/6a/89/616a89ab36e1aa01bc5de44f2882babc.jpg" alt="Custom Image" class="custom-image">
+<h1>Chào mừng đến với Huỳnh Thanh Ý!</h1>
+<p>Kết nối, tương tác và quản lý server dễ dàng hơn bao giờ hết.</p>
+
+<div>
+    <a href="https://discord.com/oauth2/authorize?client_id=1440981010870177874" class="button">Mời Bot</a>
+</div>
+
+<div class="social">
+    <a href="https://www.facebook.com/profile.php?id=61583849677441" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+    <a href="https://youtube.com/@huynhthanhy.06?si=CdyLnwUK2jbEBmSV" target="_blank" class="social-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://discord.gg/H6dzVdsKc7" target="_blank" class="social-btn discord"><i class="fab fa-discord"></i> Discord</a>
+</div>
+
+<script>
+// Particles background
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const stars = [];
+for(let i=0;i<150;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.5+0.5,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5
+    });
+}
+
+function animateStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle = "white";
+        ctx.shadowColor = "#fff";
+        ctx.shadowBlur = 5;
+        ctx.fill();
+        s.x += s.dx;
+        s.y += s.dy;
+        if(s.x<0||s.x>canvas.width)s.dx*=-1;
+        if(s.y<0||s.y>canvas.height)s.dy*=-1;
+    });
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+window.addEventListener('resize',()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// Auto show social buttons với delay
+const socialBtns = document.querySelectorAll('.social-btn');
+socialBtns.forEach((btn,i)=>{
+    setTimeout(()=>{
+        btn.style.opacity = 1;
+        btn.style.transform = 'translateY(0)';
+        btn.style.transition = 'all 0.7s ease';
+    }, i*500); // mỗi nút delay 0.5s
+});
+</script>
+
+</body>
+</html>
